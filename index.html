@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmazonClone - Online Shopping</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <div class="logo">
+            <h2>AmazonClone</h2>
+          </div>
+          <div class="location">
+            <span class="location-icon">📍</span>
+            <div class="location-text">
+              <span class="deliver-to">Deliver to</span>
+              <span class="location-name">New York 10001</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-container">
+          <select class="search-category">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home & Garden</option>
+            <option value="books">Books</option>
+          </select>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search AmazonClone"
+            id="searchInput"
+          />
+          <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="header-right">
+          <div class="language">
+            <span class="flag">🇺🇸</span>
+            <span>EN</span>
+          </div>
+          <div class="account" id="accountBtn">
+            <span class="greeting">Hello, Sign in</span>
+            <span class="account-text">Account & Lists</span>
+          </div>
+          <div class="orders">
+            <span class="returns">Returns</span>
+            <span class="orders-text">& Orders</span>
+          </div>
+          <div class="cart" id="cartBtn">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cartCount">0</span>
+            <span class="cart-text">Cart</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-bar">
+        <div class="nav-container">
+          <ul class="nav-links">
+            <li><a href="#" class="nav-link">All</a></li>
+            <li><a href="#" class="nav-link">Today's Deals</a></li>
+            <li><a href="#" class="nav-link">Customer Service</a></li>
+            <li><a href="#" class="nav-link">Registry</a></li>
+            <li><a href="#" class="nav-link">Gift Cards</a></li>
+            <li><a href="#" class="nav-link">Sell</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Great deals on electronics</h1>
+          <p>Shop now for the best prices on laptops, phones, and more</p>
+          <button class="hero-btn">Shop Now</button>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories">
+        <div class="container">
+          <h2 class="section-title">Shop by Category</h2>
+          <div class="category-grid">
+            <div class="category-card" data-category="electronics">
+              <img
+                src="https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg?auto=compress&cs=tinysrgb&w=300"
+                alt="Electronics"
+              />
+              <h3>Electronics</h3>
+            </div>
+            <div class="category-card" data-category="fashion">
+              <img
+                src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=300"
+                alt="Fashion"
+              />
+              <h3>Fashion</h3>
+            </div>
+            <div class="category-card" data-category="home">
+              <img
+                src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=300"
+                alt="Home & Garden"
+              />
+              <h3>Home & Garden</h3>
+            </div>
+            <div class="category-card" data-category="books">
+              <img
+                src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300"
+                alt="Books"
+              />
+              <h3>Books</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="products">
+        <div class="container">
+          <h2 class="section-title">Featured Products</h2>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">
+              All Products
+            </button>
+            <button class="filter-btn" data-filter="electronics">
+              Electronics
+            </button>
+            <button class="filter-btn" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" data-filter="home">Home & Garden</button>
+            <button class="filter-btn" data-filter="books">Books</button>
+          </div>
+          <div class="product-grid" id="productGrid">
+            <!-- Products will be loaded here by JavaScript -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-cart" id="closeCart">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be loaded here -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: $<span id="cartTotal">0.00</span></strong>
+        </div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Sign In</h3>
+          <button class="close-modal" id="closeLogin">✕</button>
+        </div>
+        <form class="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required />
+          </div>
+          <button type="submit" class="login-btn">Sign In</button>
+          <p class="signup-link">
+            New to AmazonClone?
+            <a href="#" id="showSignup">Create your account</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+      <div class="modal-content product-detail">
+        <button class="close-modal" id="closeProduct">✕</button>
+        <div class="product-detail-content" id="productDetailContent">
+          <!-- Product details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Get to Know Us</h4>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">About AmazonClone</a></li>
+            <li><a href="#">Investor Relations</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Make Money with Us</h4>
+          <ul>
+            <li><a href="#">Sell products</a></li>
+            <li><a href="#">Sell on AmazonClone Business</a></li>
+            <li><a href="#">Become an Affiliate</a></li>
+            <li><a href="#">Advertise Your Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Payment Products</h4>
+          <ul>
+            <li><a href="#">AmazonClone Rewards Visa</a></li>
+            <li><a href="#">AmazonClone Store Card</a></li>
+            <li><a href="#">AmazonClone Secured Card</a></li>
+            <li><a href="#">Business Card</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Let Us Help You</h4>
+          <ul>
+            <li><a href="#">Your Account</a></li>
+            <li><a href="#">Your Orders</a></li>
+            <li><a href="#">Shipping Rates</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-logo">
+          <h3>AmazonClone</h3>
+        </div>
+        <div class="footer-links">
+          <a href="#">Conditions of Use</a>
+          <a href="#">Privacy Notice</a>
+          <a href="#">Consumer Health Data</a>
+          <a href="#">Your Ads Privacy Choices</a>
+        </div>
+        <p>&copy; 2025 AmazonClone. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
